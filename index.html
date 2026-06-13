@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bill Counter Argentina — Global Export Division</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1A2B;
+    --bg-2:#152944;
+    --panel:#1C314D;
+    --paper:#F4EFE3;
+    --paper-2:#EAE2D1;
+    --ink:#13202F;
+    --brass:#C9A646;
+    --brass-light:#E8CD86;
+    --teal:#4FA89E;
+    --line:#2D4566;
+    --line-light:#D8CFB9;
+    --muted:#93A4BD;
+    --muted-ink:#5C6B82;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{display:block;max-width:100%;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:4px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--brass);color:var(--ink);}
+  .btn-primary:hover{background:var(--brass-light);}
+  .btn-secondary{border-color:var(--line);color:var(--paper);}
+  .btn-secondary:hover{border-color:var(--brass);color:var(--brass-light);}
+  .btn-dark{border-color:var(--line-light);color:var(--ink);}
+  .btn-dark:hover{border-color:var(--ink);background:var(--ink);color:var(--paper);}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(14,26,43,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+    color:var(--paper);
+  }
+  .logo-block{display:flex;align-items:center;gap:14px;}
+  .logo-text{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:1.35rem;
+    letter-spacing:0.01em;
+    line-height:1.05;
+  }
+  .logo-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.62rem;
+    letter-spacing:0.22em;
+    color:var(--brass);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  nav.nav-links{
+    display:flex;
+    gap:32px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.8rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  nav.nav-links a{
+    color:var(--muted);
+    position:relative;
+    padding-bottom:4px;
+    transition:color 0.2s ease;
+  }
+  nav.nav-links a:hover{color:var(--paper);}
+
+  .header-right{display:flex;align-items:center;gap:18px;}
+
+  .lang-switch{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    font-weight:600;
+  }
+  .lang-switch button{
+    background:none;
+    border:none;
+    color:var(--muted);
+    padding:7px 12px;
+    cursor:pointer;
+    letter-spacing:0.05em;
+    transition:background 0.2s ease,color 0.2s ease;
+  }
+  .lang-switch button.active{
+    background:var(--brass);
+    color:var(--ink);
+  }
+  .lang-switch button:not(.active):hover{color:var(--paper);}
+
+  .whatsapp-header{
+    background:var(--brass);
+    color:var(--ink);
+    padding:9px 18px;
+    border-radius:4px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    transition:background 0.2s ease;
+  }
+  .whatsapp-header:hover{background:var(--brass-light);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--bg) 0%,var(--bg-2) 100%);
+    color:var(--paper);
+    overflow:hidden;
+    padding:90px 0 70px;
+  }
+  .hero-pattern{
+    position:absolute;
+    inset:0;
+    opacity:0.18;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero-title{
+    font-size:clamp(2.3rem,4.2vw,3.6rem);
+    margin:18px 0 22px;
+  }
+  .hero-subtitle{
+    font-size:1.05rem;
+    color:var(--muted);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+
+  /* ===== Counter display (signature element) ===== */
+  .counter-card{
+    background:linear-gradient(180deg,#0A1422,#10203A);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:34px 30px;
+    text-align:center;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .counter-display{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:3.2rem;
+    letter-spacing:0.08em;
+    color:var(--brass-light);
+    text-shadow:0 0 18px rgba(232,205,134,0.45);
+    background:#08101C;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:18px 10px;
+    margin-bottom:14px;
+    font-variant-numeric:tabular-nums;
+  }
+  .counter-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ===== Stats strip ===== */
+  .stats{
+    background:var(--bg-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:46px 0;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+    text-align:center;
+  }
+  .stat-display{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:2.4rem;
+    color:var(--brass-light);
+    background:#0A1626;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:14px 8px;
+    margin-bottom:10px;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ===== Section heading ===== */
+  .section{padding:90px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:54px;
+  }
+  .section-head h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-top:14px;}
+  .section-head p{margin-top:16px;color:var(--muted-ink);font-size:1.02rem;}
+  .section-dark{background:var(--bg);color:var(--paper);}
+  .section-dark .section-head p{color:var(--muted);}
+
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--line-light) 20%,var(--line-light) 80%,transparent);
+    position:relative;
+  }
+  .section-dark + .divider, .divider.on-dark{
+    background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent);
+  }
+  .divider::after{
+    content:'';
+    position:absolute;
+    left:50%;top:50%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    width:7px;height:7px;
+    background:var(--brass);
+  }
+
+  /* ===== Products ===== */
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .product-card{
+    background:#fff;
+    border:1px solid var(--line-light);
+    border-top:3px solid var(--brass);
+    border-radius:6px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+  }
+  .product-icon{
+    width:48px;height:48px;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .product-card h3{font-size:1.18rem;margin-bottom:8px;}
+  .product-card p.desc{
+    font-size:0.92rem;
+    color:var(--muted-ink);
+    margin-bottom:16px;
+    flex-grow:1;
+  }
+  .product-specs{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.74rem;
+    letter-spacing:0.02em;
+    color:var(--muted-ink);
+    background:var(--paper-2);
+    border-radius:4px;
+    padding:8px 10px;
+    margin-bottom:16px;
+  }
+  .product-price{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:1.05rem;
+    margin-bottom:18px;
+    color:var(--ink);
+  }
+  .product-card .btn{align-self:flex-start;}
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-text p{color:var(--muted);font-size:1.02rem;margin-top:18px;}
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:18px;}
+  .checklist li{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    font-size:0.98rem;
+  }
+  .checklist .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    color:var(--brass);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:3px 7px;
+    flex-shrink:0;
+    margin-top:2px;
+  }
+
+  /* ===== Shipping ===== */
+  .ship-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .ship-card{
+    border:1px solid var(--line-light);
+    border-radius:6px;
+    padding:26px 22px;
+    background:#fff;
+  }
+  .ship-icon{width:36px;height:36px;color:var(--brass);margin-bottom:16px;}
+  .ship-card h3{font-size:1.02rem;margin-bottom:8px;}
+  .ship-card p{font-size:0.9rem;color:var(--muted-ink);}
+
+  /* ===== Contact ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr 1fr;
+    gap:24px;
+  }
+  .contact-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:28px;
+  }
+  .contact-card h3{font-size:1.05rem;margin-bottom:8px;color:var(--paper);}
+  .contact-card p{font-size:0.92rem;color:var(--muted);margin-bottom:18px;}
+  .contact-card .value{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.95rem;
+    color:var(--brass-light);
+  }
+  .icon-circle{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .icon-circle svg{width:22px;height:22px;color:var(--ink);}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--ink);
+    color:var(--muted);
+    padding:36px 0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.03em;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .footer-langs{display:flex;gap:10px;}
+  .footer-langs a{
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:5px 9px;
+    color:var(--muted);
+    transition:color 0.2s ease,border-color 0.2s ease;
+  }
+  .footer-langs a:hover{color:var(--brass-light);border-color:var(--brass);}
+
+  /* ===== Responsive ===== */
+  @media(max-width:980px){
+    .hero-inner{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .ship-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    nav.nav-links{display:none;}
+  }
+  @media(max-width:600px){
+    .product-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .ship-grid{grid-template-columns:1fr;}
+    .counter-display{font-size:2.3rem;}
+    .section{padding:64px 0;}
+    .hero{padding:64px 0 50px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable icon -->
+<svg style="display:none">
+  <symbol id="icon-machine" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="26" width="52" height="26" rx="3"/>
+    <rect x="13" y="33" width="20" height="11" rx="1"/>
+    <line x1="17" y1="38.5" x2="29" y2="38.5"/>
+    <rect x="10" y="22" width="24" height="4"/>
+    <line x1="12" y1="12" x2="32" y2="12"/>
+    <line x1="12" y1="16" x2="32" y2="16"/>
+    <line x1="12" y1="20" x2="28" y2="20"/>
+    <circle cx="46" cy="44" r="3"/>
+  </symbol>
+  <symbol id="icon-ship" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 24h36l-4 14H10z"/>
+    <path d="M14 24V10h14l8 14"/>
+    <line x1="4" y1="42" x2="44" y2="42"/>
+  </symbol>
+  <symbol id="icon-card" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="11" width="36" height="26" rx="3"/>
+    <line x1="6" y1="19" x2="42" y2="19"/>
+    <line x1="12" y1="29" x2="24" y2="29"/>
+  </symbol>
+  <symbol id="icon-quote" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 14h28v18l-8 8v-8h-20z"/>
+    <line x1="16" y1="20" x2="32" y2="20"/>
+    <line x1="16" y1="26" x2="26" y2="26"/>
+  </symbol>
+  <symbol id="icon-support" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="24" r="16"/>
+    <circle cx="24" cy="24" r="6"/>
+    <line x1="24" y1="8" x2="24" y2="14"/>
+    <line x1="24" y1="34" x2="24" y2="40"/>
+    <line x1="8" y1="24" x2="14" y2="24"/>
+    <line x1="34" y1="24" x2="40" y2="24"/>
+  </symbol>
+  <symbol id="icon-whatsapp" viewBox="0 0 32 32" fill="currentColor">
+    <path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.6.8 5 2.1 7L4 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7 0 12.7-5.6 12.7-12.5C29.7 8.6 23 3 16 3zm0 22.7c-2 0-4-.5-5.6-1.5l-.4-.2-4 1 1-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6 0-5.6 4.6-10.2 10.3-10.2 5.6 0 10.2 4.6 10.2 10.2 0 5.7-4.6 10.6-9.5 10.6z"/>
+    <path d="M22 18.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.6.1-.9-.4-1.9-1-2.7-1.8-.7-.7-1.3-1.5-1.7-2.3-.1-.2 0-.4.1-.6.2-.2.6-.6.8-.9.2-.2.2-.4.1-.6-.1-.2-.7-1.7-1-2.3-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1 0 1.3.9 2.5 1 2.7.1.2 1.7 2.6 4.2 3.7 2.5 1.1 2.5.7 2.9.7.4 0 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/>
+  </symbol>
+  <symbol id="icon-mail" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="7" width="24" height="18" rx="2"/>
+    <path d="M5 9l11 8 11-8"/>
+  </symbol>
+  <symbol id="icon-clock" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16" cy="16" r="12"/>
+    <path d="M16 9v7l5 3"/>
+  </symbol>
+</svg>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="container header-inner">
+    <div class="logo-block">
+      <div>
+        <div class="logo-text">BILL COUNTER</div>
+        <div class="logo-tag" data-i18n="header-tag">GLOBAL EXPORT DIVISION</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#products" data-i18n="nav-products">Equipment</a>
+      <a href="#about" data-i18n="nav-about">About Us</a>
+      <a href="#shipping" data-i18n="nav-shipping">Export &amp; Shipping</a>
+      <a href="#contact" data-i18n="nav-contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switch">
+        <button class="active" data-lang="en">EN</button>
+        <button data-lang="es">ES</button>
+        <button data-lang="pt">PT</button>
+      </div>
+      <a class="whatsapp-header" target="_blank"
+         href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20your%20export%20equipment.">
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <svg class="hero-pattern" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="guilloche" width="220" height="220" patternUnits="userSpaceOnUse">
+        <path d="M0,110 C55,0 165,220 220,110" fill="none" stroke="#C9A646" stroke-width="1"/>
+        <path d="M0,150 C55,40 165,260 220,150" fill="none" stroke="#4FA89E" stroke-width="1"/>
+        <path d="M0,70 C55,-40 165,180 220,70" fill="none" stroke="#C9A646" stroke-width="1"/>
+        <path d="M-20,190 C35,80 145,300 200,190" fill="none" stroke="#4FA89E" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="700" fill="url(#guilloche)"/>
+  </svg>
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow" data-i18n="hero-eyebrow">BILL COUNTER — GLOBAL EXPORT</div>
+      <h1 class="hero-title" data-i18n="hero-title">Cash-counting equipment, engineered in Argentina, trusted worldwide.</h1>
+      <p class="hero-subtitle" data-i18n="hero-subtitle">Bill counters, value sorters and counterfeit detectors for currency exchanges, banks and businesses — backed by 20+ years of hands-on experience and full export support.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'd%20like%20a%20quote%20for%20export.">
+          <span data-i18n="hero-cta-primary">Request a Quote</span>
+        </a>
+        <a class="btn btn-secondary" href="#products">
+          <span data-i18n="hero-cta-secondary">View Equipment</span>
+        </a>
+      </div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-display" id="heroCounter">000000</div>
+      <div class="counter-sub" data-i18n="hero-counter-label">NOTES COUNTED · LIVE DEMO</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div>
+      <div class="stat-display" data-target="20" data-suffix="+">0</div>
+      <div class="stat-label" data-i18n="stat1-label">Years of experience</div>
+    </div>
+    <div>
+      <div class="stat-display" data-target="6" data-suffix="">0</div>
+      <div class="stat-label" data-i18n="stat2-label">Models in catalog</div>
+    </div>
+    <div>
+      <div class="stat-display" data-target="2" data-suffix="">0</div>
+      <div class="stat-label" data-i18n="stat3-label">Year warranty</div>
+    </div>
+    <div>
+      <div class="stat-display" data-target="24" data-suffix="h">0</div>
+      <div class="stat-label" data-i18n="stat4-label">WhatsApp response</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Products ===== -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="products-eyebrow">EQUIPMENT</div>
+      <h2 data-i18n="products-title">Built to count, sort and verify — at any volume.</h2>
+      <p data-i18n="products-subtitle">Every model is tested before it ships and calibrated for the currencies you work with most. Prices shown are reference FOB values — final quotes depend on destination and volume.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <svg class="product-icon"><use href="#icon-machine"/></svg>
+        <h3 data-i18n="product1-name">EX-100 Compact Counter</h3>
+        <p class="desc" data-i18n="product1-desc">Entry-level note counter with UV, magnetic and infrared counterfeit detection. Ideal for small businesses and exchange counters.</p>
+        <div class="product-specs" data-i18n="product1-specs">1,000 notes/min · UV/MG/IR · LCD display</div>
+        <div class="product-price" data-i18n="product1-price">From USD 240</div>
+        <a class="btn btn-dark" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20the%20EX-100%20Compact%20Counter.">
+          <span data-i18n="product-cta">Request Quote</span>
+        </a>
+      </div>
+
+      <div class="product-card">
+        <svg class="product-icon"><use href="#icon-machine"/></svg>
+        <h3 data-i18n="product2-name">EX-300 Batch Counter</h3>
+        <p class="desc" data-i18n="product2-desc">Adds batch-counting and add-mode for fast, repeatable cash handling at higher volumes.</p>
+        <div class="product-specs" data-i18n="product2-specs">1,200 notes/min · Batch &amp; Add modes · UV/MG/IR</div>
+        <div class="product-price" data-i18n="product2-price">From USD 320</div>
+        <a class="btn btn-dark" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20the%20EX-300%20Batch%20Counter.">
+          <span data-i18n="product-cta">Request Quote</span>
+        </a>
+      </div>
+
+      <div class="product-card">
+        <svg class="product-icon"><use href="#icon-machine"/></svg>
+        <h3 data-i18n="product3-name">EX-1000 PRO Multi-Detector</h3>
+        <p class="desc" data-i18n="product3-desc">Advanced counterfeit detection (UV/MG/IR/IR2) for multiple currencies, with a high-resolution display.</p>
+        <div class="product-specs" data-i18n="product3-specs">1,000 notes/min · Multi-currency · UV/MG/IR/IR2</div>
+        <div class="product-price" data-i18n="product3-price">From USD 650</div>
+        <a class="btn btn-dark" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20the%20EX-1000%20PRO.">
+          <span data-i18n="product-cta">Request Quote</span>
+        </a>
+      </div>
+
+      <div class="product-card">
+        <svg class="product-icon"><use href="#icon-machine"/></svg>
+        <h3 data-i18n="product4-name">EX-2000 Value Counter</h3>
+        <p class="desc" data-i18n="product4-desc">Counts mixed denominations and totals the exact value automatically — saves time at busy counters.</p>
+        <div class="product-specs" data-i18n="product4-specs">1,200 notes/min · Mixed denomination · Value totaling</div>
+        <div class="product-price" data-i18n="product4-price">From USD 480</div>
+        <a class="btn btn-dark" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20the%20EX-2000%20Value%20Counter.">
+          <span data-i18n="product-cta">Request Quote</span>
+        </a>
+      </div>
+
+      <div class="product-card">
+        <svg class="product-icon"><use href="#icon-machine"/></svg>
+        <h3 data-i18n="product5-name">EX-CB3000 Sorter</h3>
+        <p class="desc" data-i18n="product5-desc">Sorts and counts by denomination, flags suspect notes, and prints detailed batch reports.</p>
+        <div class="product-specs" data-i18n="product5-specs">1,000 notes/min · Denomination sorting · Batch reports</div>
+        <div class="product-price" data-i18n="product5-price">From USD 1,300</div>
+        <a class="btn btn-dark" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20the%20EX-CB3000%20Sorter.">
+          <span data-i18n="product-cta">Request Quote</span>
+        </a>
+      </div>
+
+      <div class="product-card">
+        <svg class="product-icon"><use href="#icon-machine"/></svg>
+        <h3 data-i18n="product6-name">EX-CB4000 Pro Sorter</h3>
+        <p class="desc" data-i18n="product6-desc">Our flagship mixed-denomination sorter with counterfeit detection — built for banks, exchange houses and cash centers.</p>
+        <div class="product-specs" data-i18n="product6-specs">900 notes/min · Mixed denomination sort · UV/MG/IR</div>
+        <div class="product-price" data-i18n="product6-price">From USD 2,400</div>
+        <a class="btn btn-dark" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20the%20EX-CB4000%20Pro%20Sorter.">
+          <span data-i18n="product-cta">Request Quote</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== About ===== -->
+<section class="section section-dark" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <div class="eyebrow" data-i18n="about-eyebrow">WHO WE ARE</div>
+      <h2 data-i18n="about-title">Two decades behind the counter, now exporting that experience.</h2>
+      <p data-i18n="about-text-1">Bill Counter Argentina has spent over 20 years helping businesses, exchange houses and banks handle cash efficiently. Our export division brings that same equipment, testing standards and personal advice to clients outside Argentina.</p>
+    </div>
+    <ul class="checklist">
+      <li><span class="num">01</span><span data-i18n="about-item1">20+ years of experience in cash-handling equipment</span></li>
+      <li><span class="num">02</span><span data-i18n="about-item2">Every unit is tested before it ships</span></li>
+      <li><span class="num">03</span><span data-i18n="about-item3">Free pre-sale advice to choose the right model for your business</span></li>
+      <li><span class="num">04</span><span data-i18n="about-item4">2-year warranty and free firmware updates for new currencies</span></li>
+      <li><span class="num">05</span><span data-i18n="about-item5">Multi-currency calibration for USD, EUR and Latin American currencies</span></li>
+      <li><span class="num">06</span><span data-i18n="about-item6">Ongoing technical support after the sale</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Shipping ===== -->
+<section class="section" id="shipping">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="shipping-eyebrow">EXPORT &amp; SHIPPING</div>
+      <h2 data-i18n="shipping-title">From our workshop to your counter, wherever that is.</h2>
+    </div>
+    <div class="ship-grid">
+      <div class="ship-card">
+        <svg class="ship-icon"><use href="#icon-ship"/></svg>
+        <h3 data-i18n="ship1-title">Worldwide Shipping</h3>
+        <p data-i18n="ship1-desc">We ship by air courier or sea freight, with full export documentation (invoice, packing list, certificate of origin on request).</p>
+      </div>
+      <div class="ship-card">
+        <svg class="ship-icon"><use href="#icon-card"/></svg>
+        <h3 data-i18n="ship2-title">Secure Payments</h3>
+        <p data-i18n="ship2-desc">International bank wire transfer (SWIFT), with clear terms agreed before production and shipping.</p>
+      </div>
+      <div class="ship-card">
+        <svg class="ship-icon"><use href="#icon-quote"/></svg>
+        <h3 data-i18n="ship3-title">Personalized Quotes</h3>
+        <p data-i18n="ship3-desc">Tell us your country, volume and currencies — we'll recommend the right equipment and a landed-cost estimate.</p>
+      </div>
+      <div class="ship-card">
+        <svg class="ship-icon"><use href="#icon-support"/></svg>
+        <h3 data-i18n="ship4-title">After-Sales Support</h3>
+        <p data-i18n="ship4-desc">Remote troubleshooting, spare parts and firmware updates, wherever your business is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="contact-eyebrow">GET IN TOUCH</div>
+      <h2 data-i18n="contact-title">Let's find the right equipment for your business.</h2>
+      <p data-i18n="contact-subtitle">Tell us about your business and we'll get back to you with a tailored recommendation and quote.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon-circle"><svg><use href="#icon-whatsapp"/></svg></div>
+        <h3 data-i18n="contact-whatsapp-title">Chat on WhatsApp</h3>
+        <p data-i18n="contact-whatsapp-desc">The fastest way to get a quote. Tell us your country and what you're looking for.</p>
+        <a class="btn btn-primary" target="_blank" href="https://wa.me/5491123215871?text=Hello!%20I'm%20interested%20in%20your%20export%20equipment.">
+          <span data-i18n="contact-whatsapp-cta">Start Chat</span>
+        </a>
+      </div>
+      <div class="contact-card">
+        <div class="icon-circle"><svg><use href="#icon-mail"/></svg></div>
+        <h3 data-i18n="contact-email-title">Email Us</h3>
+        <p data-i18n="contact-email-desc">For detailed specs, certificates or formal quote requests.</p>
+        <div class="value"><a href="mailto:info@billcounter.com.ar">info@billcounter.com.ar</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon-circle"><svg><use href="#icon-clock"/></svg></div>
+        <h3 data-i18n="contact-hours-title">Business Hours</h3>
+        <p data-i18n="contact-hours-desc">We're based in Buenos Aires, Argentina.</p>
+        <div class="value" data-i18n="contact-hours-value">Mon–Fri, 10:00–17:00 (GMT-3)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container footer-inner">
+    <div data-i18n="footer-text">© 2026 Bill Counter Argentina — Export Division. All rights reserved.</div>
+    <div class="footer-langs">
+      <a data-lang="en" href="#">EN</a>
+      <a data-lang="es" href="#">ES</a>
+      <a data-lang="pt" href="#">PT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ Translations ============ */
+const T = {
+  "header-tag": {en:"GLOBAL EXPORT DIVISION", es:"DIVISIÓN DE EXPORTACIÓN GLOBAL", pt:"DIVISÃO DE EXPORTAÇÃO GLOBAL"},
+  "nav-products": {en:"Equipment", es:"Equipos", pt:"Equipamentos"},
+  "nav-about": {en:"About Us", es:"Nosotros", pt:"Sobre Nós"},
+  "nav-shipping": {en:"Export &amp; Shipping", es:"Exportación y Envíos", pt:"Exportação e Envios"},
+  "nav-contact": {en:"Contact", es:"Contacto", pt:"Contato"},
+
+  "hero-eyebrow": {en:"BILL COUNTER — GLOBAL EXPORT", es:"BILL COUNTER — EXPORTACIÓN GLOBAL", pt:"BILL COUNTER — EXPORTAÇÃO GLOBAL"},
+  "hero-title": {
+    en:"Cash-counting equipment, engineered in Argentina, trusted worldwide.",
+    es:"Equipos para contar efectivo, fabricados en Argentina, con confianza en todo el mundo.",
+    pt:"Equipamentos para contagem de dinheiro, fabricados na Argentina, com confiança no mundo todo."
+  },
+  "hero-subtitle": {
+    en:"Bill counters, value sorters and counterfeit detectors for currency exchanges, banks and businesses — backed by 20+ years of hands-on experience and full export support.",
+    es:"Contadoras, clasificadoras de valor y detectores de billetes falsos para casas de cambio, bancos y empresas, respaldados por más de 20 años de experiencia y soporte completo de exportación.",
+    pt:"Contadoras, classificadoras de valor e detectores de notas falsas para casas de câmbio, bancos e empresas, com mais de 20 anos de experiência e suporte completo de exportação."
+  },
+  "hero-cta-primary": {en:"Request a Quote", es:"Pedir Cotización", pt:"Solicitar Cotação"},
+  "hero-cta-secondary": {en:"View Equipment", es:"Ver Equipos", pt:"Ver Equipamentos"},
+  "hero-counter-label": {en:"NOTES COUNTED · LIVE DEMO", es:"BILLETES CONTADOS · DEMO EN VIVO", pt:"NOTAS CONTADAS · DEMO EM TEMPO REAL"},
+
+  "stat1-label": {en:"Years of experience", es:"Años de experiencia", pt:"Anos de experiência"},
+  "stat2-label": {en:"Models in catalog", es:"Modelos en catálogo", pt:"Modelos no catálogo"},
+  "stat3-label": {en:"Year warranty", es:"Años de garantía", pt:"Anos de garantia"},
+  "stat4-label": {en:"WhatsApp response", es:"Respuesta por WhatsApp", pt:"Resposta no WhatsApp"},
+
+  "products-eyebrow": {en:"EQUIPMENT", es:"EQUIPOS", pt:"EQUIPAMENTOS"},
+  "products-title": {
+    en:"Built to count, sort and verify — at any volume.",
+    es:"Diseñados para contar, clasificar y verificar, a cualquier volumen.",
+    pt:"Feitos para contar, classificar e verificar, em qualquer volume."
+  },
+  "products-subtitle": {
+    en:"Every model is tested before it ships and calibrated for the currencies you work with most. Prices shown are reference FOB values — final quotes depend on destination and volume.",
+    es:"Cada modelo se prueba antes de enviarse y se calibra para las monedas con las que trabajás. Los precios son valores FOB de referencia; la cotización final depende del destino y el volumen.",
+    pt:"Cada modelo é testado antes do envio e calibrado para as moedas com as quais você trabalha. Os preços mostrados são valores FOB de referência; a cotação final depende do destino e do volume."
+  },
+  "product-cta": {en:"Request Quote", es:"Pedir Cotización", pt:"Solicitar Cotação"},
+
+  "product1-name": {en:"EX-100 Compact Counter", es:"EX-100 Contadora Compacta", pt:"EX-100 Contadora Compacta"},
+  "product1-desc": {
+    en:"Entry-level note counter with UV, magnetic and infrared counterfeit detection. Ideal for small businesses and exchange counters.",
+    es:"Contadora de billetes de entrada con detección de falsificaciones UV, magnética e infrarroja. Ideal para pequeños comercios y mostradores de cambio.",
+    pt:"Contadora de notas de entrada com detecção de falsificação UV, magnética e infravermelha. Ideal para pequenos comércios e balcões de câmbio."
+  },
+  "product1-specs": {en:"1,000 notes/min · UV/MG/IR · LCD display", es:"1.000 billetes/min · UV/MG/IR · Pantalla LCD", pt:"1.000 notas/min · UV/MG/IR · Tela LCD"},
+  "product1-price": {en:"From USD 240", es:"Desde USD 240", pt:"A partir de USD 240"},
+
+  "product2-name": {en:"EX-300 Batch Counter", es:"EX-300 Contadora por Lotes", pt:"EX-300 Contadora por Lotes"},
+  "product2-desc": {
+    en:"Adds batch-counting and add-mode for fast, repeatable cash handling at higher volumes.",
+    es:"Suma función de conteo por lotes y modo de acumulación para un manejo de efectivo rápido y repetible en mayores volúmenes.",
+    pt:"Adiciona contagem por lotes e modo de acumulação para um manuseio de dinheiro rápido e repetível em volumes maiores."
+  },
+  "product2-specs": {en:"1,200 notes/min · Batch &amp; Add modes · UV/MG/IR", es:"1.200 billetes/min · Modos lote y acumulado · UV/MG/IR", pt:"1.200 notas/min · Modos lote e acumulado · UV/MG/IR"},
+  "product2-price": {en:"From USD 320", es:"Desde USD 320", pt:"A partir de USD 320"},
+
+  "product3-name": {en:"EX-1000 PRO Multi-Detector", es:"EX-1000 PRO Multidetector", pt:"EX-1000 PRO Multidetector"},
+  "product3-desc": {
+    en:"Advanced counterfeit detection (UV/MG/IR/IR2) for multiple currencies, with a high-resolution display.",
+    es:"Detección avanzada de falsificaciones (UV/MG/IR/IR2) para múltiples monedas, con pantalla de alta resolución.",
+    pt:"Detecção avançada de falsificação (UV/MG/IR/IR2) para múltiplas moedas, com tela de alta resolução."
+  },
+  "product3-specs": {en:"1,000 notes/min · Multi-currency · UV/MG/IR/IR2", es:"1.000 billetes/min · Multimoneda · UV/MG/IR/IR2", pt:"1.000 notas/min · Multimoeda · UV/MG/IR/IR2"},
+  "product3-price": {en:"From USD 650", es:"Desde USD 650", pt:"A partir de USD 650"},
+
+  "product4-name": {en:"EX-2000 Value Counter", es:"EX-2000 Contadora de Valor", pt:"EX-2000 Contadora de Valor"},
+  "product4-desc": {
+    en:"Counts mixed denominations and totals the exact value automatically — saves time at busy counters.",
+    es:"Cuenta denominaciones mezcladas y totaliza el valor exacto automáticamente, ahorrando tiempo en mostradores con alto movimiento.",
+    pt:"Conta denominações misturadas e totaliza o valor exato automaticamente, economizando tempo em balcões de grande movimento."
+  },
+  "product4-specs": {en:"1,200 notes/min · Mixed denomination · Value totaling", es:"1.200 billetes/min · Denominación mixta · Totaliza valor", pt:"1.200 notas/min · Denominação mista · Totaliza valor"},
+  "product4-price": {en:"From USD 480", es:"Desde USD 480", pt:"A partir de USD 480"},
+
+  "product5-name": {en:"EX-CB3000 Sorter", es:"EX-CB3000 Clasificadora", pt:"EX-CB3000 Classificadora"},
+  "product5-desc": {
+    en:"Sorts and counts by denomination, flags suspect notes, and prints detailed batch reports.",
+    es:"Clasifica y cuenta por denominación, marca billetes sospechosos e imprime reportes detallados por lote.",
+    pt:"Classifica e conta por denominação, sinaliza notas suspeitas e imprime relatórios detalhados por lote."
+  },
+  "product5-specs": {en:"1,000 notes/min · Denomination sorting · Batch reports", es:"1.000 billetes/min · Clasificación por denominación · Reportes por lote", pt:"1.000 notas/min · Classificação por denominação · Relatórios por lote"},
+  "product5-price": {en:"From USD 1,300", es:"Desde USD 1.300", pt:"A partir de USD 1.300"},
+
+  "product6-name": {en:"EX-CB4000 Pro Sorter", es:"EX-CB4000 Clasificadora Pro", pt:"EX-CB4000 Classificadora Pro"},
+  "product6-desc": {
+    en:"Our flagship mixed-denomination sorter with counterfeit detection — built for banks, exchange houses and cash centers.",
+    es:"Nuestra clasificadora insignia de denominación mixta con detección de falsificaciones, pensada para bancos, casas de cambio y centros de efectivo.",
+    pt:"Nossa classificadora principal de denominação mista com detecção de falsificação, feita para bancos, casas de câmbio e centros de dinheiro."
+  },
+  "product6-specs": {en:"900 notes/min · Mixed denomination sort · UV/MG/IR", es:"900 billetes/min · Clasificación de denominación mixta · UV/MG/IR", pt:"900 notas/min · Classificação de denominação mista · UV/MG/IR"},
+  "product6-price": {en:"From USD 2,400", es:"Desde USD 2.400", pt:"A partir de USD 2.400"},
+
+  "about-eyebrow": {en:"WHO WE ARE", es:"QUIÉNES SOMOS", pt:"QUEM SOMOS"},
+  "about-title": {
+    en:"Two decades behind the counter, now exporting that experience.",
+    es:"Dos décadas detrás del mostrador, ahora exportando esa experiencia.",
+    pt:"Duas décadas atrás do balcão, agora exportando essa experiência."
+  },
+  "about-text-1": {
+    en:"Bill Counter Argentina has spent over 20 years helping businesses, exchange houses and banks handle cash efficiently. Our export division brings that same equipment, testing standards and personal advice to clients outside Argentina.",
+    es:"Bill Counter Argentina lleva más de 20 años ayudando a empresas, casas de cambio y bancos a manejar efectivo de forma eficiente. Nuestra división de exportación lleva esos mismos equipos, estándares de prueba y asesoramiento personalizado a clientes fuera de Argentina.",
+    pt:"A Bill Counter Argentina tem mais de 20 anos ajudando empresas, casas de câmbio e bancos a administrar dinheiro com eficiência. Nossa divisão de exportação leva esses mesmos equipamentos, padrões de teste e consultoria personalizada a clientes fora da Argentina."
+  },
+  "about-item1": {en:"20+ years of experience in cash-handling equipment", es:"Más de 20 años de experiencia en equipos de manejo de efectivo", pt:"Mais de 20 anos de experiência em equipamentos de manuseio de dinheiro"},
+  "about-item2": {en:"Every unit is tested before it ships", es:"Cada unidad se prueba antes de enviarse", pt:"Cada unidade é testada antes do envio"},
+  "about-item3": {en:"Free pre-sale advice to choose the right model for your business", es:"Asesoramiento gratuito antes de la compra para elegir el modelo correcto para tu negocio", pt:"Consultoria gratuita antes da compra para escolher o modelo certo para o seu negócio"},
+  "about-item4": {en:"2-year warranty and free firmware updates for new currencies", es:"2 años de garantía y actualizaciones de firmware gratuitas para nuevas monedas", pt:"2 anos de garantia e atualizações de firmware gratuitas para novas moedas"},
+  "about-item5": {en:"Multi-currency calibration for USD, EUR and Latin American currencies", es:"Calibración multimoneda para USD, EUR y monedas latinoamericanas", pt:"Calibração multimoeda para USD, EUR e moedas latino-americanas"},
+  "about-item6": {en:"Ongoing technical support after the sale", es:"Soporte técnico continuo después de la venta", pt:"Suporte técnico contínuo após a venda"},
+
+  "shipping-eyebrow": {en:"EXPORT &amp; SHIPPING", es:"EXPORTACIÓN Y ENVÍOS", pt:"EXPORTAÇÃO E ENVIOS"},
+  "shipping-title": {
+    en:"From our workshop to your counter, wherever that is.",
+    es:"Desde nuestro taller hasta tu mostrador, donde sea que esté.",
+    pt:"Da nossa oficina até o seu balcão, onde quer que ele esteja."
+  },
+  "ship1-title": {en:"Worldwide Shipping", es:"Envíos a Todo el Mundo", pt:"Envios para o Mundo Todo"},
+  "ship1-desc": {
+    en:"We ship by air courier or sea freight, with full export documentation (invoice, packing list, certificate of origin on request).",
+    es:"Enviamos por courier aéreo o vía marítima, con documentación de exportación completa (factura, packing list, certificado de origen a pedido).",
+    pt:"Enviamos por courier aéreo ou via marítima, com documentação de exportação completa (fatura, packing list, certificado de origem sob solicitação)."
+  },
+  "ship2-title": {en:"Secure Payments", es:"Pagos Seguros", pt:"Pagamentos Seguros"},
+  "ship2-desc": {
+    en:"International bank wire transfer (SWIFT), with clear terms agreed before production and shipping.",
+    es:"Transferencia bancaria internacional (SWIFT), con condiciones claras acordadas antes de la producción y el envío.",
+    pt:"Transferência bancária internacional (SWIFT), com condições claras acordadas antes da produção e do envio."
+  },
+  "ship3-title": {en:"Personalized Quotes", es:"Cotizaciones Personalizadas", pt:"Cotações Personalizadas"},
+  "ship3-desc": {
+    en:"Tell us your country, volume and currencies — we'll recommend the right equipment and a landed-cost estimate.",
+    es:"Contanos tu país, volumen y monedas, y te recomendamos el equipo adecuado con una estimación de costo total.",
+    pt:"Conte-nos seu país, volume e moedas, e recomendaremos o equipamento certo com uma estimativa de custo total."
+  },
+  "ship4-title": {en:"After-Sales Support", es:"Soporte Posventa", pt:"Suporte Pós-venda"},
+  "ship4-desc": {
+    en:"Remote troubleshooting, spare parts and firmware updates, wherever your business is.",
+    es:"Asistencia remota, repuestos y actualizaciones de firmware, donde sea que esté tu negocio.",
+    pt:"Assistência remota, peças de reposição e atualizações de firmware, onde quer que seu negócio esteja."
+  },
+
+  "contact-eyebrow": {en:"GET IN TOUCH", es:"CONTACTANOS", pt:"FALE COM A GENTE"},
+  "contact-title": {
+    en:"Let's find the right equipment for your business.",
+    es:"Encontremos el equipo adecuado para tu negocio.",
+    pt:"Vamos encontrar o equipamento certo para o seu negócio."
+  },
+  "contact-subtitle": {
+    en:"Tell us about your business and we'll get back to you with a tailored recommendation and quote.",
+    es:"Contanos sobre tu negocio y te responderemos con una recomendación y cotización a medida.",
+    pt:"Conte sobre o seu negócio e responderemos com uma recomendação e cotação personalizada."
+  },
+  "contact-whatsapp-title": {en:"Chat on WhatsApp", es:"Chatear por WhatsApp", pt:"Conversar no WhatsApp"},
+  "contact-whatsapp-desc": {
+    en:"The fastest way to get a quote. Tell us your country and what you're looking for.",
+    es:"La forma más rápida de cotizar. Contanos tu país y qué estás buscando.",
+    pt:"A forma mais rápida de cotar. Conte-nos seu país e o que você está procurando."
+  },
+  "contact-whatsapp-cta": {en:"Start Chat", es:"Iniciar Chat", pt:"Iniciar Conversa"},
+  "contact-email-title": {en:"Email Us", es:"Escribinos", pt:"Envie um E-mail"},
+  "contact-email-desc": {
+    en:"For detailed specs, certificates or formal quote requests.",
+    es:"Para especificaciones detalladas, certificados o pedidos formales de cotización.",
+    pt:"Para especificações detalhadas, certificados ou pedidos formais de cotação."
+  },
+  "contact-hours-title": {en:"Business Hours", es:"Horario de Atención", pt:"Horário de Atendimento"},
+  "contact-hours-desc": {en:"We're based in Buenos Aires, Argentina.", es:"Estamos en Buenos Aires, Argentina.", pt:"Estamos em Buenos Aires, Argentina."},
+  "contact-hours-value": {en:"Mon–Fri, 10:00–17:00 (GMT-3)", es:"Lun–Vie, 10:00–17:00 (GMT-3)", pt:"Seg–Sex, 10:00–17:00 (GMT-3)"},
+
+  "footer-text": {
+    en:"© 2026 Bill Counter Argentina — Export Division. All rights reserved.",
+    es:"© 2026 Bill Counter Argentina — División de Exportación. Todos los derechos reservados.",
+    pt:"© 2026 Bill Counter Argentina — Divisão de Exportação. Todos os direitos reservados."
+  }
+};
+
+function setLanguage(lang){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(T[key] && T[key][lang]) el.innerHTML = T[key][lang];
+  });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll('.lang-switch button, .footer-langs a').forEach(el=>{
+  el.addEventListener('click', e=>{
+    e.preventDefault();
+    setLanguage(el.dataset.lang);
+  });
+});
+
+/* ============ Counter animations ============ */
+function animateCounter(el, target, suffix, duration){
+  const start = performance.now();
+  function frame(now){
+    const progress = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    const value = Math.floor(eased*target);
+    el.textContent = value + suffix;
+    if(progress < 1) requestAnimationFrame(frame);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(frame);
+}
+
+const statEls = document.querySelectorAll('.stat-display');
+const statObserver = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      animateCounter(el, parseInt(el.dataset.target), el.dataset.suffix, 1400);
+      statObserver.unobserve(el);
+    }
+  });
+}, {threshold:0.4});
+statEls.forEach(el=>statObserver.observe(el));
+
+/* Hero "live demo" counter — loops continuously */
+const heroCounter = document.getElementById('heroCounter');
+function loopHeroCounter(){
+  const target = 1000 + Math.floor(Math.random()*450);
+  const start = performance.now();
+  const duration = 2600;
+  function frame(now){
+    const progress = Math.min((now-start)/duration, 1);
+    const value = Math.floor(progress*target);
+    heroCounter.textContent = String(value).padStart(6,'0');
+    if(progress < 1) requestAnimationFrame(frame);
+    else setTimeout(loopHeroCounter, 1400);
+  }
+  requestAnimationFrame(frame);
+}
+loopHeroCounter();
+
+setLanguage('en');
+</script>
+</body>
+</html>
